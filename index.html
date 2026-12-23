@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineSeat - Movie Ticket Booking</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #101014;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: #19191f;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #ff4757;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+}
+
+nav a:hover {
+  color: #ff4757;
+}
+
+.hero {
+  padding: 85px 8%;
+  background: linear-gradient(90deg,
+    #101014, rgba(16,16,20,.65)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600')
+    center/cover;
+}
+
+.hero h1 {
+  font-size: 45px;
+  max-width: 550px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+.btn {
+  background: #ff4757;
+  border: none;
+  color: white;
+  padding: 12px 23px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #d93647;
+}
+
+section {
+  padding: 45px 8%;
+}
+
+.section-title {
+  font-size: 27px;
+  margin-bottom: 25px;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,
+    minmax(180px, 1fr));
+  gap: 22px;
+}
+
+.movie {
+  background: #202027;
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 18px;
+}
+
+.movie img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.movie h3 {
+  padding: 13px 12px 6px;
+}
+
+.movie p {
+  color: #aaa;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.movie button {
+  margin: 14px 12px 0;
+}
+
+.booking {
+  background: #19191f;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+select, input {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  margin: 10px 8px 15px 0;
+  background: #303039;
+  color: white;
+}
+
+.screen {
+  text-align: center;
+  background: #ddd;
+  color: #222;
+  padding: 9px;
+  border-radius: 50% 50% 5px 5px;
+  margin: 30px auto;
+  max-width: 500px;
+  box-shadow: 0 5px 25px #ff475755;
+}
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  max-width: 420px;
+  margin: auto;
+}
+
+.seat {
+  background: #555;
+  border: none;
+  color: white;
+  padding: 12px 3px;
+  border-radius: 6px 6px 3px 3px;
+  cursor: pointer;
+}
+
+.seat:hover {
+  background: #777;
+}
+
+.seat.selected {
+  background: #2ecc71;
+}
+
+.seat.booked {
+  background: #e74c3c;
+  cursor: not-allowed;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+
+.summary {
+  background: #25252e;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 25px;
+  line-height: 2;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #19191f;
+  color: #999;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  section {
+    padding: 35px 5%;
+  }
+
+  .seats {
+    gap: 5px;
+  }
+
+  .seat {
+    font-size: 11px;
+    padding: 10px 1px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CineSeat.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#booking">Booking</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Your Movie Experience Starts Here.</h1>
+  <p>Pilih film favoritmu dan pesan kursi bioskop
+  dengan mudah.</p>
+  <a href="#movies">
+    <button class="btn">Explore Movies</button>
+  </a>
+</div>
+
+<section id="movies">
+  <h2 class="section-title">Now Showing 🎬</h2>
+
+  <div class="movies">
+
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg">
+      <h3>Oppenheimer</h3>
+      <p>Drama • 180 Menit</p>
+      <button class="btn" onclick="chooseMovie('Oppenheimer')">
+        Book Ticket
+      </button>
+    </div>
+
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg">
+      <h3>Dune: Part Two</h3>
+      <p>Sci-Fi • 166 Menit</p>
+      <button class="btn" onclick="chooseMovie('Dune: Part Two')">
+        Book Ticket
+      </button>
+    </div>
+
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg">
+      <h3>Deadpool & Wolverine</h3>
+      <p>Action • 127 Menit</p>
+      <button class="btn" onclick="chooseMovie('Deadpool & Wolverine')">
+        Book Ticket
+      </button>
+    </div>
+
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/6KErczPBROQty7QoIsaa6wJYXZi.jpg">
+      <h3>Coco</h3>
+      <p>Animation • 105 Menit</p>
+      <button class="btn" onclick="chooseMovie('Coco')">
+        Book Ticket
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section id="booking">
+  <h2 class="section-title">Book Your Ticket 🍿</h2>
+
+  <div class="booking">
+
+    <label>Pilih Film:</label><br>
+    <select id="movie">
+      <option>Oppenheimer</option>
+      <option>Dune: Part Two</option>
+      <option>Deadpool & Wolverine</option>
+      <option>Coco</option>
+    </select>
+
+    <br>
+
+    <label>Pilih Tanggal:</label><br>
+    <input type="date" id="date">
+
+    <br>
+
+    <label>Pilih Jam Tayang:</label><br>
+    <select id="time">
+      <option>12:00 WIB</option>
+      <option>15:00 WIB</option>
+      <option>18:00 WIB</option>
+      <option>21:00 WIB</option>
+    </select>
+
+    <div class="screen">SCREEN</div>
+
+    <p style="text-align:center;color:#aaa">
+      Pilih kursi yang tersedia
+    </p>
+
+    <div class="seats" id="seats"></div>
+
+    <div class="legend">
+      <span><i class="dot" style="background:#555"></i>Tersedia</span>
+      <span><i class="dot" style="background:#2ecc71"></i>Dipilih</span>
+      <span><i class="dot" style="background:#e74c3c"></i>Terisi</span>
+    </div>
+
+    <div class="summary">
+      <h3>Booking Summary</h3>
+      <p>Film: <span id="summaryMovie">Oppenheimer</span></p>
+      <p>Kursi: <span id="summarySeat">Belum dipilih</span></p>
+      <p>Jumlah tiket: <span id="count">0</span></p>
+      <p>Total harga: <strong id="total">Rp0</strong></p>
+
+      <button class="btn" onclick="bookTicket()">
+        Confirm Booking
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 CineSeat. Your Cinema, Your Experience.</p>
+</footer>
+
+<script>
+const price = 45000;
+let selectedSeats = [];
+
+const bookedSeats = ["A3", "A4", "B5", "C2", "D6"];
+
+const seatArea = document.getElementById("seats");
+
+function createSeats() {
+  const rows = ["A","B","C","D","E"];
+
+  rows.forEach(row => {
+    for(let i = 1; i <= 8; i++) {
+
+      let seatName = row + i;
+      let button = document.createElement("button");
+
+      button.textContent = seatName;
+      button.className = "seat";
+
+      if(bookedSeats.includes(seatName)) {
+        button.classList.add("booked");
+        button.disabled = true;
+      }
+
+      button.onclick = function() {
+        selectSeat(seatName, button);
+      };
+
+      seatArea.appendChild(button);
+    }
+  });
+}
+
+function selectSeat(name, button) {
+
+  if(selectedSeats.includes(name)) {
+    selectedSeats = selectedSeats.filter(
+      seat => seat !== name
+    );
+    button.classList.remove("selected");
+
+  } else {
+    selectedSeats.push(name);
+    button.classList.add("selected");
+  }
+
+  updateSummary();
+}
+
+function updateSummary() {
+
+  const movie = document.getElementById("movie").value;
+
+  document.getElementById("summaryMovie").textContent = movie;
+
+  document.getElementById("summarySeat").textContent =
+    selectedSeats.length
+    ? selectedSeats.join(", ")
+    : "Belum dipilih";
+
+  document.getElementById("count").textContent =
+    selectedSeats.length;
+
+  document.getElementById("total").textContent =
+    "Rp" + (selectedSeats.length * price).toLocaleString("id-ID");
+}
+
+function chooseMovie(name) {
+
+  document.getElementById("movie").value = name;
+
+  updateSummary();
+
+  document.getElementById("booking").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function bookTicket() {
+
+  const movie = document.getElementById("movie").value;
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+
+  if(!date || selectedSeats.length === 0) {
+    alert("Silakan pilih tanggal dan kursi terlebih dahulu!");
+    return;
+  }
+
+  alert(
+    "Booking Berhasil!\n\n" +
+    "Film: " + movie +
+    "\nTanggal: " + date +
+    "\nJam: " + time +
+    "\nKursi: " + selectedSeats.join(", ") +
+    "\nTotal: Rp" +
+    (selectedSeats.length * price).toLocaleString("id-ID") +
+    "\n\nTerima kasih sudah menggunakan CineSeat!"
+  );
+}
+
+document.getElementById("movie").addEventListener(
+  "change", updateSummary
+);
+
+createSeats();
+updateSummary();
+</script>
+
+</body>
+</html>
